@@ -31,14 +31,14 @@ The [project page](https://stoatworks-labs.com/software/showmode/) has the downl
 
 ## Download
 
-**[v0.6.0](https://github.com/stoatworks-labs/showmode/releases/tag/v0.6.0)** — prebuilt for macOS. Pick your platform:
+**[v0.6.1](https://github.com/stoatworks-labs/showmode/releases/tag/v0.6.1)** — prebuilt for macOS. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`showmode-0.6.0-macos-universal.dmg`](https://github.com/stoatworks-labs/showmode/releases/download/v0.6.0/showmode-0.6.0-macos-universal.dmg) | 935 KB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`showmode-0.6.1-macos-universal.dmg`](https://github.com/stoatworks-labs/showmode/releases/download/v0.6.1/showmode-0.6.1-macos-universal.dmg) | 957 KB |
 
 </details>
 
