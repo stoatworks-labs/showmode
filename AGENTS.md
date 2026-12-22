@@ -75,6 +75,13 @@ Invariants for anyone (human or agent) changing this repo.
   The alert beep is different: systemsoundserverd runs the output even at alert volume 0, so
   this cannot tell a silent beep from an audible one. A posted Shift+volume key inverts the
   feedback setting, which shows whether loginwindow saw a change.
+- **Permissions are asked for in one place, `Permissions.swift`, and never while a show is on.**
+  `Sources/StoatworksPermissions` is a verbatim copy of av-launcher's
+  `src-tauri/crates/permissions/native`: change it there. Its Automation check waits for the
+  target app to open, however long that takes, so never hand it one that isn't running yet.
+  Launch the app with `STOATWORKS_SKIP_PERMISSIONS=1` in any harness that must not raise dialogs.
+  `scripts/mac-entitlements.plist` carries the Apple Events entitlement: without it the hardened
+  runtime refuses PowerPoint and macOS never asks (v0.6.0 shipped like that).
 - **Testing without Accessibility:** copy the built app, give it another bundle id, remove
   its URL types and ad-hoc sign it. It has no TCC grant, so the fence runs its fallback, and
   your own Security settings stay untouched. Drive it with a posted ⌃⌥⌘S.

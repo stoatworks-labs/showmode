@@ -1,4 +1,5 @@
 import AppKit
+import StoatworksPermissions
 
 /// Finds and moves PowerPoint's slide show window, so the screen layout lock can put a cloned
 /// screen back without leaving the slides on it.
@@ -37,10 +38,12 @@ enum PowerPoint {
     }
 
     /// `timeout` is longer when someone is there to answer macOS's question whether Show Mode may
-    /// control PowerPoint: osascript waits on it.
-    static func slideShows(timeout: TimeInterval = 5) -> Answer {
+    /// control PowerPoint: osascript waits on it. `mayAsk: false`, for during a show, answers
+    /// `notAllowed` rather than send the message that would bring that question up.
+    static func slideShows(timeout: TimeInterval = 5, mayAsk: Bool = true) -> Answer {
+        if !mayAsk, Int(swp_status(Int32(SWP_AUTOMATION), bundleID)) == SWP_STATUS_UNDETERMINED { return .notAllowed }
         // Not `out`: PowerPoint's dictionary has the word, and `set out to {}` fails (-10003).
-        parse(osascript(timeout: timeout, """
+        return parse(osascript(timeout: timeout, """
             tell application id "\(bundleID)"
               set theFrames to {}
               repeat with i from 1 to count of slide show windows

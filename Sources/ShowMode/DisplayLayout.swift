@@ -287,7 +287,7 @@ final class DisplayLayout {
 
         func run() -> Result {
             var r = Result()
-            let answer = powerPoint ? PowerPoint.slideShows() : .none
+            let answer = powerPoint ? PowerPoint.slideShows(mayAsk: false) : .none
             var shows: [CGRect] = []
             if case .shows(let s) = answer { shows = s }
             func name(_ id: CGDirectDisplayID) -> String { names[id] ?? "Display \(id)" }

@@ -45,7 +45,7 @@ PLIST
 
 IDENTITY="$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -1)"
 if [ -n "$IDENTITY" ]; then
-  codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
+  codesign --force --options runtime --timestamp --entitlements scripts/mac-entitlements.plist --sign "$IDENTITY" "$APP"
 else
   codesign --force --sign - "$APP"
 fi

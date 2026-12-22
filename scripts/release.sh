@@ -21,11 +21,19 @@ rl_mac_sign_ready || { echo "no Developer ID configured on this Mac" >&2; exit 1
 archs="$(lipo -archs "$APP/Contents/MacOS/ShowMode")"
 [[ "$archs" == *x86_64* && "$archs" == *arm64* ]] || { echo "not universal: $archs" >&2; exit 1; }
 
+# Without this entitlement macOS refuses Show Mode control of PowerPoint and never asks.
+check_entitlement() {
+  local ents; ents="$(codesign -d --entitlements - --xml "$1" 2>/dev/null)"
+  [[ "$ents" == *com.apple.security.automation.apple-events* ]] || { echo "no apple-events entitlement: $1" >&2; exit 1; }
+}
+check_entitlement "$APP"
+
 rl_mac_notarize "$APP"
 
 stage="$(mktemp -d)"
 ditto "$APP" "$stage/Show Mode.app"
 rl_dmg macos-universal "$stage" --app "Show Mode.app"
+check_entitlement "$stage/Show Mode.app"
 DMG="$RL_OUT/showmode-$VERSION-macos-universal.dmg"
 rl_mac_notarize "$DMG"
 rm -rf "$stage"

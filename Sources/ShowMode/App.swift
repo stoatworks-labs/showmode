@@ -114,6 +114,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                                      forEventClass: AEEventClass(kInternetEventClass),
                                                      andEventID: AEEventID(kAEGetURL))
 
+        // After a moment, so a showmode://on that launched the app has started its show: nothing
+        // may appear over one.
+        Permissions.notify = { [weak self] in self?.notify($0) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Permissions.check() }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didLaunchApplicationNotification,
+                                                          object: nil, queue: .main) { note in
+            let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            if app?.bundleIdentifier == PowerPoint.bundleID { Permissions.checkPowerPoint() }
+        }
+
         // A launcher or `kill` stopping us mid-show still puts the machine back.
         for sig in [SIGTERM, SIGINT, SIGHUP] {
             signal(sig, SIG_IGN)
@@ -186,6 +196,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Settings.shared.set(g, on)
         if on, g == .fansFull { Settings.shared.set(.fansQuiet, false) }
         if on, g == .fansQuiet { Settings.shared.set(.fansFull, false) }
+        if on { Permissions.check() }
     }
 
     @objc private func toggleDisplay(_ sender: NSMenuItem) {

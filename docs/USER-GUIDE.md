@@ -233,7 +233,8 @@ with the menu bar, Show Mode's own menu and the Dock) asks first, because during
 you couldn't reach any of those with the mouse. Usually the better fix is to choose the
 operator screen under **Main Display**, so the menu bar stays there for the show.
 
-How hard the fence is depends on one permission:
+How hard the fence is depends on one permission, which Show Mode asks for when it starts, never
+during a show:
 
 - **With Accessibility granted** (Setup → *Grant Accessibility for a hard cursor fence*):
   every mouse movement that would land on a show screen is caught on its way in and moved to
@@ -282,11 +283,11 @@ back to the laptop, so Presenter View is on both. In testing it was all done wit
 and a half of the show starting. When the show ends, PowerPoint goes to put back the mirror it
 split, finds it already there, and carries on as if that had been the plan all along.
 
-To move the slides, show mode needs permission to control PowerPoint. With PowerPoint open,
-choose **Setup → Let Show Mode Move PowerPoint's Slides…** before doors and say yes when macOS
-asks. Skip it and macOS is likely to ask at the first show instead, over Presenter View, which
-is a poor moment to be reading dialogs. If it's been refused, that item opens the switch in
-System Settings (Privacy & Security → Automation). Without it, show mode leaves the clone split rather than put a mirror on top of
+To move the slides, show mode needs permission to control PowerPoint. macOS asks when you
+open PowerPoint with Show Mode running (or the other way round), but not while a show is on, so
+open both before doors and say yes. (v0.6.0 couldn't be
+given this: macOS refused it without asking.) If it's been refused, **Setup → Let Show Mode Move
+PowerPoint's Slides…** opens the switch in System Settings (Privacy & Security → Automation). Without it, show mode leaves the clone split rather than put a mirror on top of
 the slides, and says so in its menu.
 
 **PowerPoint Slides On** chooses the screen the slides go to. Left on *The first screen
@@ -403,7 +404,7 @@ system. It covers every drive, including one plugged in mid-show, and writes not
 drives themselves.
 
 **Time Machine** needs your password and **Full Disk Access**: without it macOS cheerfully
-reports that backups are off when they aren't. Show mode checks and tells you. To give it
+reports that backups are off when they aren't. Show mode checks when it starts and tells you. To give it
 access, choose **Setup → Full Disk Access (to pause Time Machine)** and turn on Show Mode in
 the list. Automatic backups come back on at the end of the show if they were on before.
 
