@@ -22,7 +22,8 @@ The [project page](https://stoatworks-labs.com/software/showmode/) has the downl
 > sounds, muting other apps, background work, interruptions, remote sessions) have only been
 > checked on the bench. One correction: up to v0.5.0 the Mission Control guard didn't actually
 > stop Mission Control on macOS 26, because the Dock ignores the setting it wrote. v0.6.0 fixes
-> it. All the details are in the [user guide](docs/USER-GUIDE.md).
+> it. Another: v0.6.0 could never move PowerPoint's slides, because macOS refused it without asking.
+> v0.6.1 asks. All the details are in the [user guide](docs/USER-GUIDE.md).
 
 ![The Show Mode menu](docs/screenshots/menu.png)
 

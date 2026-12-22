@@ -120,7 +120,11 @@ and keeps the mouse cursor off the screens the audience is looking at.
 > may not answer the mirroring call the way a cabled display does; and a real sunset under a
 > pinned appearance (the pin itself was checked, but not an evening switch it holds off). If
 > your show uses one of those screens, try it with them connected before the show.
-> **Released at v0.6.0.** v0.3.1 is field proven; the guards new in v0.4.0 (privacy dots,
+> **Permissions (v0.6.1, checked 2026-12-22 in a macOS 26.5 VM):** the Accessibility question at the
+> start, and macOS asking to control PowerPoint, with a stand-in for PowerPoint. Nothing was asked
+> while a show was on. **Not checked:** the real PowerPoint, and the Full Disk Access note.
+>
+> **Released at v0.6.1.** v0.3.1 is field proven; the guards new in v0.4.0 (privacy dots,
 > swipe between Spaces), v0.5.0 (everything marked v0.5.0 above) and v0.6.0 (the Mission
 > Control fix and the screen layout lock's PowerPoint handling) haven't been run on a show yet.
 > v0.5.0 also draws the menu-bar masks in the menu bar's own colour, white over the
